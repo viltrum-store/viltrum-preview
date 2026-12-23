@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VILTRUM — Discount codes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#08090B;--coal:#0E1216;--line:#2A3036;--mute:#A9B2BA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:#fff;font-family:Inter,system-ui,sans-serif;font-size:15px;min-height:100vh}
+header{border-bottom:1px solid #17191B;padding:16px 18px;display:flex;align-items:center;justify-content:space-between}
+header b{font-family:Archivo,sans-serif;font-weight:900;letter-spacing:.3em;font-size:16px}
+header a{color:var(--mute);font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+main{max-width:620px;margin:0 auto;padding:26px 18px 70px}
+h1{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(26px,7vw,36px);text-transform:uppercase;letter-spacing:-.02em;margin:0 0 8px;line-height:1}
+p.lede{color:var(--mute);font-size:13px;line-height:1.6;margin:0 0 22px}
+.card{border:1px solid var(--line);background:var(--coal);padding:16px;margin-bottom:16px}
+label{display:block;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:7px}
+input,select{width:100%;height:44px;border:1px solid var(--line);background:#08090B;color:#fff;padding:0 12px;font-size:15px;font-family:inherit}
+button{font-family:inherit;cursor:pointer}
+.btn{height:46px;padding:0 20px;border:1px solid transparent;background:#fff;color:#000;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.btn.ghost{background:none;color:#fff;border-color:#3A4148}
+.btn.wide{width:100%;margin-top:12px}
+.row{display:grid;grid-template-columns:1fr 96px 78px 44px;gap:8px;align-items:end;padding:12px 0;border-bottom:1px solid #1B2126}
+.row:last-child{border-bottom:0}
+.row .code{text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.tog{height:44px;border:1px solid var(--line);background:#11161A;color:#8A939B;font-size:10px;font-weight:700;letter-spacing:.1em;width:100%}
+.tog.on{background:#25D366;border-color:#25D366;color:#062A16}
+.del{height:44px;border:1px solid var(--line);background:none;color:#8A939B;font-size:16px;width:100%}
+.msg{font-size:12.5px;line-height:1.5;margin-top:12px}
+.msg.err{color:#FFB4A8}
+.msg.ok{color:#8AE6A6}
+.hint{font-size:11.5px;color:#6B747C;line-height:1.55;margin-top:10px}
+[hidden]{display:none!important}
+.headrow{display:grid;grid-template-columns:1fr 96px 78px 44px;gap:8px;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#6B747C;padding-bottom:6px}
+</style>
+</head>
+<body>
+<header><b>VILTRUM</b><a href="./index.html">Back to shop</a></header>
+<main>
+  <h1>Discount codes</h1>
+  <p class="lede">Make a code, choose how much it takes off, and switch it on or off. Shoppers type the code in the order page and the discount shows in their total and in the WhatsApp message.</p>
+
+  <section id="signin">
+    <div class="card">
+      <label for="email">Owner email</label>
+      <input id="email" type="email" autocomplete="username" value="mohammedesamshahin@gmail.com">
+      <label for="pass" style="margin-top:14px">Password</label>
+      <input id="pass" type="password" autocomplete="current-password" placeholder="Your editor password">
+      <button class="btn wide" type="button" id="login">Sign in</button>
+      <p class="msg err" id="loginMsg" hidden></p>
+      <p class="hint">Same email and password you use for your shop editor. The password goes straight to Supabase, never to us.</p>
+    </div>
+  </section>
+
+  <section id="panel" hidden>
+    <div class="card">
+      <div class="headrow"><span>Code</span><span>Type</span><span>Value</span><span></span></div>
+      <div id="rows"></div>
+      <button class="btn ghost" type="button" id="add" style="margin-top:14px">+ Add code</button>
+      <button class="btn wide" type="button" id="save">Save codes</button>
+      <p class="msg" id="saveMsg" hidden></p>
+      <p class="hint">Percent takes a share off the order. EGP takes a fixed amount off. A code switched off is refused at the order page.</p>
+    </div>
+    <button class="btn ghost" type="button" id="signout" style="width:100%">Sign out</button>
+  </section>
+</main>
+<script>
+const SUPABASE_URL = "https://tcyrwzhtqyuyipbrfkpt.supabase.co";
+const SUPABASE_KEY = "sb_publishable_B96-S7mKPGXSaciGIyVa8w_BydiA6V8";
+const $ = (s) => document.querySelector(s);
+let session = null, codes = [];
+
+function msg(el, text, kind) { el.hidden = !text; el.className = "msg" + (kind ? " " + kind : ""); el.textContent = text || ""; }
+
+async function api(path, opts) {
+  const headers = Object.assign({ apikey: SUPABASE_KEY, "Content-Type": "application/json" }, (opts && opts.headers) || {});
+  if (session) headers.Authorization = "Bearer " + session;
+  const r = await fetch(SUPABASE_URL + path, Object.assign({}, opts, { headers }));
+  const text = await r.text();
+  let body = null;
+  try { body = text ? JSON.parse(text) : null; } catch (e) { body = text; }
+  if (!r.ok) throw new Error((body && (body.message || body.error_description || body.error || body.msg)) || ("HTTP " + r.status));
+  return body;
+}
+
+async function signIn() {
+  const email = $("#email").value.trim(), password = $("#pass").value;
+  msg($("#loginMsg"), "");
+  if (!email || !password) { msg($("#loginMsg"), "Enter your email and password.", "err"); return; }
+  try {
+    const r = await fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
+      method: "POST",
+      headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password })
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error_description || data.msg || data.error || "Sign in failed");
+    session = data.access_token;
+    $("#pass").value = "";
+    await load();
+  } catch (e) {
+    msg($("#loginMsg"), e.message + ". Use the same login as your shop editor.", "err");
+  }
+}
+
+async function load() {
+  const rows = await api("/rest/v1/settings?select=key,value&key=eq.discounts");
+  codes = [];
+  try {
+    const row = (rows || []).find((x) => x.key === "discounts");
+    const arr = row && row.value ? JSON.parse(row.value) : [];
+    if (Array.isArray(arr)) codes = arr.filter((c) => c && c.code);
+  } catch (e) { codes = []; }
+  $("#signin").hidden = true;
+  $("#panel").hidden = false;
+  draw();
+}
+
+function draw() {
+  $("#rows").innerHTML = codes.map((c, i) =>
+    '<div class="row">' +
+    '<input class="code" value="' + String(c.code || "").replace(/"/g, "&quot;") + '" data-i="' + i + '" data-k="code">' +
+    '<select data-i="' + i + '" data-k="type"><option value="percent"' + (c.type !== "amount" ? " selected" : "") + '>%</option><option value="amount"' + (c.type === "amount" ? " selected" : "") + '>EGP</option></select>' +
+    '<input value="' + String(c.value == null ? "" : c.value).replace(/"/g, "&quot;") + '" inputmode="decimal" data-i="' + i + '" data-k="value">' +
+    '<button type="button" class="tog' + (c.active === false ? "" : " on") + '" data-i="' + i + '" data-act="toggle">' + (c.active === false ? "OFF" : "ON") + '</button>' +
+    '</div>').join("") || '<p class="hint" style="padding:10px 0">No codes yet. Add one below.</p>';
+  document.querySelectorAll("#rows input, #rows select").forEach((el) => {
+    el.addEventListener("input", () => { const c = codes[+el.dataset.i]; if (!c) return; c[el.dataset.k] = el.dataset.k === "code" ? el.value.toUpperCase() : el.value; });
+    el.addEventListener("change", () => { const c = codes[+el.dataset.i]; if (!c) return; c[el.dataset.k] = el.dataset.k === "code" ? el.value.toUpperCase() : el.value; if (el.dataset.k === "code") el.value = c.code; });
+  });
+  document.querySelectorAll('#rows [data-act="toggle"]').forEach((b) => b.addEventListener("click", () => {
+    const c = codes[+b.dataset.i]; if (!c) return;
+    c.active = c.active === false;
+    b.classList.toggle("on", c.active !== false);
+    b.textContent = c.active === false ? "OFF" : "ON";
+  }));
+  document.querySelectorAll('#rows [data-act="del"]').forEach((b) => b.addEventListener("click", () => { codes.splice(+b.dataset.i, 1); draw(); }));
+}
+
+async function save() {
+  const clean = codes.filter((c) => String(c.code || "").trim()).map((c) => ({
+    code: String(c.code).trim().toUpperCase(),
+    type: c.type === "amount" ? "amount" : "percent",
+    value: String(c.value == null ? "" : c.value).replace(/[^\d.]/g, ""),
+    active: c.active !== false
+  }));
+  msg($("#saveMsg"), "Saving...");
+  try {
+    await api("/rest/v1/settings?on_conflict=key", {
+      method: "POST",
+      headers: { Prefer: "resolution=merge-duplicates,return=representation" },
+      body: JSON.stringify({ key: "discounts", value: JSON.stringify(clean) })
+    });
+    codes = clean; draw();
+    msg($("#saveMsg"), "Saved. The shop uses these codes now.", "ok");
+  } catch (e) {
+    msg($("#saveMsg"), "Could not save: " + e.message, "err");
+  }
+}
+
+$("#login").addEventListener("click", signIn);
+$("#pass").addEventListener("keydown", (e) => { if (e.key === "Enter") signIn(); });
+$("#add").addEventListener("click", () => { codes.push({ code: "", type: "percent", value: "10", active: true }); draw(); });
+$("#save").addEventListener("click", save);
+$("#signout").addEventListener("click", () => { session = null; codes = []; $("#panel").hidden = true; $("#signin").hidden = false; });
+</script>
+</body>
+</html>
