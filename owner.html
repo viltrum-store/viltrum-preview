@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>VILTRUM — Discount codes</title>
+<title>VILTRUM — Your shop</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -35,13 +35,28 @@ button{font-family:inherit;cursor:pointer}
 .msg.ok{color:#8AE6A6}
 .hint{font-size:11.5px;color:#6B747C;line-height:1.55;margin-top:10px}
 [hidden]{display:none!important}
+.tee{display:grid;grid-template-columns:64px 1fr 78px 64px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #1B2126}
+.tee img{width:64px;height:76px;object-fit:cover;background:#E9ECEE;display:block}
+.tee .nm{display:grid;gap:6px}
+.tee input{height:38px;font-size:14px}
+.tee .sv{height:38px;border:1px solid var(--line);background:none;color:#fff;font-size:10px;font-weight:700;letter-spacing:.1em}
+h2{font-family:Archivo,sans-serif;font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 10px}
+#teePreview{width:100%;max-height:300px;object-fit:cover;background:#E9ECEE;margin-top:12px;display:block}
+@media (max-width:560px){
+  .headrow{display:none}
+  .row{grid-template-columns:84px 1fr 56px;gap:8px}
+  .row .code{grid-column:1/-1}
+  .tee{grid-template-columns:56px 1fr 56px;gap:8px}
+  .tee .hint{display:none}
+  .tee img{width:56px;height:68px}
+}
 .headrow{display:grid;grid-template-columns:1fr 96px 78px 44px;gap:8px;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#6B747C;padding-bottom:6px}
 </style>
 </head>
 <body>
 <header><b>VILTRUM</b><a href="./index.html">Back to shop</a></header>
 <main>
-  <h1>Discount codes</h1>
+  <h1>Your shop</h1>
   <p class="lede">Make a code, choose how much it takes off, and switch it on or off. Shoppers type the code in the order page and the discount shows in their total and in the WhatsApp message.</p>
 
   <section id="signin">
@@ -65,6 +80,27 @@ button{font-family:inherit;cursor:pointer}
       <p class="msg" id="saveMsg" hidden></p>
       <p class="hint">Percent takes a share off the order. EGP takes a fixed amount off. A code switched off is refused at the order page.</p>
     </div>
+    <div class="card">
+      <h2>Add a tee</h2>
+      <p class="hint" style="margin:0 0 14px">Name it yourself, set the price, pick the photo. It goes on the shop the moment you save.</p>
+      <label for="teeName">Tee name</label>
+      <input id="teeName" placeholder="For example: Black spider">
+      <label for="teePrice" style="margin-top:14px">Price in EGP</label>
+      <input id="teePrice" inputmode="numeric" placeholder="400">
+      <label for="teePhoto" style="margin-top:14px">Photo</label>
+      <input id="teePhoto" type="file" accept="image/*">
+      <img id="teePreview" alt="" hidden>
+      <button class="btn wide" type="button" id="addTee">Add to shop</button>
+      <p class="msg" id="teeMsg" hidden></p>
+    </div>
+
+    <div class="card">
+      <h2>Your tees</h2>
+      <p class="hint" style="margin:0 0 6px">Change a name or a price and press Save on that row.</p>
+      <div id="teeList"></div>
+      <p class="msg" id="teeListMsg" hidden></p>
+    </div>
+
     <button class="btn ghost" type="button" id="signout" style="width:100%">Sign out</button>
   </section>
 </main>
@@ -118,6 +154,7 @@ async function load() {
   $("#signin").hidden = true;
   $("#panel").hidden = false;
   draw();
+  await loadTees();
 }
 
 function draw() {
@@ -161,6 +198,119 @@ async function save() {
     msg($("#saveMsg"), "Could not save: " + e.message, "err");
   }
 }
+
+let tees = [];
+
+async function shrink(file) {
+  const img = await new Promise((res, rej) => {
+    const i = new Image();
+    i.onload = () => res(i);
+    i.onerror = rej;
+    i.src = URL.createObjectURL(file);
+  });
+  const max = 1400;
+  let w = img.naturalWidth, h = img.naturalHeight;
+  if (Math.max(w, h) > max) { const k = max / Math.max(w, h); w = Math.round(w * k); h = Math.round(h * k); }
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  c.getContext("2d").drawImage(img, 0, 0, w, h);
+  return await new Promise((res) => c.toBlob(res, "image/jpeg", 0.86));
+}
+
+function teeMsg(text, kind) { msg($("#teeMsg"), text, kind); }
+
+async function loadTees() {
+  try {
+    tees = await api("/rest/v1/tees?select=id,name,price,image_url,visible&order=position.asc");
+  } catch (e) { tees = []; }
+  drawTees();
+}
+
+function drawTees() {
+  const box = $("#teeList");
+  if (!tees.length) { box.innerHTML = '<p class="hint" style="padding:8px 0">No tees yet.</p>'; return; }
+  box.innerHTML = tees.map((t, i) =>
+    '<div class="tee">' +
+      '<img src="' + String(t.image_url || "").replace(/"/g, "&quot;") + '" alt="">' +
+      '<div class="nm">' +
+        '<input value="' + String(t.name || "").replace(/"/g, "&quot;") + '" data-i="' + i + '" data-k="name" aria-label="Name">' +
+        '<input value="' + String(t.price == null ? "" : t.price).replace(/"/g, "&quot;") + '" inputmode="numeric" data-i="' + i + '" data-k="price" aria-label="Price in EGP">' +
+      '</div>' +
+      '<span class="hint" style="margin:0">' + (t.visible === false ? "hidden" : "live") + '</span>' +
+      '<button class="sv" type="button" data-i="' + i + '" data-act="saveTee">Save</button>' +
+    '</div>').join("");
+  box.querySelectorAll('input[data-k]').forEach((el) => {
+    el.addEventListener("input", () => { const t = tees[+el.dataset.i]; if (t) t[el.dataset.k] = el.value; });
+  });
+  box.querySelectorAll('[data-act="saveTee"]').forEach((b) => b.addEventListener("click", async () => {
+    const t = tees[+b.dataset.i];
+    if (!t) return;
+    msg($("#teeListMsg"), "Saving...");
+    try {
+      await api("/rest/v1/tees?id=eq." + encodeURIComponent(t.id), {
+        method: "PATCH",
+        headers: { Prefer: "return=minimal" },
+        body: JSON.stringify({ name: String(t.name || "").trim(), price: String(t.price == null ? "" : t.price).replace(/[^\d.]/g, "") })
+      });
+      msg($("#teeListMsg"), "Saved. The shop shows the new name now.", "ok");
+      await loadTees();
+    } catch (e) {
+      msg($("#teeListMsg"), "Could not save: " + e.message, "err");
+    }
+  }));
+}
+
+$("#teePhoto").addEventListener("change", () => {
+  const f = $("#teePhoto").files[0];
+  const img = $("#teePreview");
+  if (!f) { img.hidden = true; img.removeAttribute("src"); return; }
+  img.src = URL.createObjectURL(f);
+  img.hidden = false;
+});
+
+async function addTee() {
+  const name = $("#teeName").value.trim();
+  const price = $("#teePrice").value.replace(/[^\d.]/g, "");
+  const file = $("#teePhoto").files[0];
+  if (!name) { teeMsg("Type the tee name first.", "err"); return; }
+  if (!price) { teeMsg("Type the price in EGP.", "err"); return; }
+  if (!file) { teeMsg("Pick the photo of the tee.", "err"); return; }
+  $("#addTee").disabled = true;
+  try {
+    teeMsg("Uploading the photo...");
+    const blob = await shrink(file);
+    if (!blob) throw new Error("Could not read that photo");
+    const path = "tee-" + Date.now() + ".jpg";
+    const up = await fetch(SUPABASE_URL + "/storage/v1/object/tee-photos/" + path, {
+      method: "POST",
+      headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + session, "Content-Type": "image/jpeg", "cache-control": "3600", "x-upsert": "true" },
+      body: blob
+    });
+    if (!up.ok) { const t = await up.text(); throw new Error("Photo upload failed: " + (t || up.status)); }
+    const url = SUPABASE_URL + "/storage/v1/object/public/tee-photos/" + path;
+    teeMsg("Adding it to the shop...");
+    let pos = 1;
+    try {
+      const last = await api("/rest/v1/tees?select=position&order=position.desc&limit=1");
+      if (last && last[0] && typeof last[0].position === "number") pos = last[0].position + 1;
+    } catch (e) {}
+    await api("/rest/v1/tees", {
+      method: "POST",
+      headers: { Prefer: "return=representation" },
+      body: JSON.stringify({ name: name, price: price, image_url: url, fill: "#6B7782", seam: "#4A5560", position: pos, visible: true })
+    });
+    teeMsg("Added. It is on the shop now.", "ok");
+    $("#teeName").value = ""; $("#teePrice").value = ""; $("#teePhoto").value = "";
+    $("#teePreview").hidden = true; $("#teePreview").removeAttribute("src");
+    await loadTees();
+  } catch (e) {
+    teeMsg(e.message, "err");
+  } finally {
+    $("#addTee").disabled = false;
+  }
+}
+
+$("#addTee").addEventListener("click", addTee);
 
 $("#login").addEventListener("click", signIn);
 $("#pass").addEventListener("keydown", (e) => { if (e.key === "Enter") signIn(); });
