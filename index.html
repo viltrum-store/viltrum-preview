@@ -43,7 +43,7 @@ button,input,textarea{font-family:inherit}
 .ticker span{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#fff;padding:0 12px;white-space:nowrap}
 .ticker span+span,.ticker a{border-left:1px solid #3A3F44}
 .ticker a{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#fff;padding:0 12px;white-space:nowrap;text-decoration:none}
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:70;display:none;flex-direction:column;padding:18px 20px}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.97);z-index:70;display:none;flex-direction:column;padding:18px 20px}
 .sheet.open{display:flex}
 .sheet button{background:none;border:0;border-bottom:1px solid #24292E;color:#fff;text-align:left;font-family:Archivo,Impact,sans-serif;font-weight:800;font-size:26px;text-transform:uppercase;padding:18px 0;cursor:pointer}
 .sheet .close{align-self:flex-end;border:0;font-size:12px;font-weight:700;letter-spacing:.16em;padding:8px 0 18px}
@@ -178,7 +178,7 @@ button,input,textarea{font-family:inherit}
 .pager button:disabled{opacity:.3;cursor:default}
 .pager .pos{font-size:10px;letter-spacing:.2em;color:#8A939B}
 .ftr{max-width:1180px;margin:auto auto 0;width:100%;padding:22px 18px 30px;border-top:1px solid #1E242A;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#8A939B}
-.ftr b{color:#fff;font-family:Archivo,Impact,sans-serif;letter-spacing:.24em;font-weight:900}
+.ftr b{color:#111;font-family:Archivo,Impact,sans-serif;letter-spacing:.24em;font-weight:900}
 .wa-fab{position:absolute;right:14px;bottom:14px;width:52px;height:52px;border-radius:50%;background:var(--wa);display:grid;place-items:center;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.35);z-index:5}
 .wa-fab svg{width:26px;height:26px;fill:#062A16}
 @media (min-width:760px){.wa-fab{display:none}}
@@ -216,8 +216,20 @@ button,input,textarea{font-family:inherit}
 .face::-webkit-scrollbar-thumb{background:#C9CFD4}
 .face.dark::-webkit-scrollbar-thumb{background:#2A3036}
 
-.ftr a{color:#fff;text-decoration:none;border-bottom:1px solid #3A4148;padding-bottom:1px}
+.ftr a{color:#111;text-decoration:none;border-bottom:1px solid #C9CFD4;padding-bottom:1px}
+.face.dark .ftr b{color:#fff}
+.face.dark .ftr a{color:#fff;border-bottom-color:#3A4148}
 .ftr a:hover{border-bottom-color:#fff}
+
+/* ticker marquee (mobile) */
+.ticker{overflow:hidden}
+.tick-track{display:flex;align-items:center;width:max-content;animation:tickmove 26s linear infinite}
+@keyframes tickmove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (min-width:760px){
+  .tick-track{animation:none;width:auto;margin:0 auto}
+  .tick-dup{display:none}
+}
+@media (prefers-reduced-motion:reduce){.tick-track{animation:none}}
 
 </style>
 </head>
@@ -242,9 +254,14 @@ button,input,textarea{font-family:inherit}
     </div>
   </div>
   <div class="ticker">
-    <span>New drop &middot; 2026</span>
-    <span>Compression tees</span>
-    <a href="tel:+201004058133">Customer service &middot; 0100 405 8133</a>
+    <div class="tick-track">
+      <span>New drop &middot; 2026</span>
+      <span>Compression tees</span>
+      <a href="tel:+201004058133">Customer service &middot; 0100 405 8133</a>
+      <span class="tick-dup">New drop &middot; 2026</span>
+      <span class="tick-dup">Compression tees</span>
+      <a class="tick-dup" href="tel:+201004058133">Customer service &middot; 0100 405 8133</a>
+    </div>
   </div>
 </header>
 
