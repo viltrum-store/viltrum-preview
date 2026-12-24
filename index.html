@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viltrum-build" content="b24.12-1405">
 <meta name="theme-color" content="#0A0C0E">
 <title>VILTRUM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -182,6 +183,7 @@ img{max-width:100%}
 
 /* footer */
 .ftr{background:var(--ink);color:#A9B2BA;margin-top:60px;padding:34px 18px 44px}
+.ftr .bstamp{color:#5A636B;font-size:9.5px;letter-spacing:.14em}
 .ftr-in{max-width:1340px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;font-size:10.5px;letter-spacing:.11em;text-transform:uppercase}
 .ftr b{font-family:Archivo,Impact,sans-serif;font-weight:900;letter-spacing:.3em;color:#fff;font-size:15px}
 .ftr a{color:#fff;text-decoration:none;border-bottom:1px solid #3A4148;padding-bottom:1px}
@@ -483,7 +485,7 @@ function collectionTiles() {
 function footer() {
   return '<footer class="ftr"><div class="ftr-in"><b>VILTRUM</b>' +
     '<span>Customer service <a href="tel:+201004058133">0100 405 8133</a></span>' +
-    '<span><a href="https://wa.me/201004058133" target="_blank" rel="noopener">WhatsApp</a> &middot; &copy; 2026</span></div></footer>';
+    '<span><a href="https://wa.me/201004058133" target="_blank" rel="noopener">WhatsApp</a> &middot; &copy; 2026</span><span class="bstamp">Build b24.12-1405</span></div></footer>';
 }
 
 function homePage() {
