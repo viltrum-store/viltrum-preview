@@ -187,6 +187,11 @@ img{max-width:100%}
 .ftr a{color:#fff;text-decoration:none;border-bottom:1px solid #3A4148;padding-bottom:1px}
 .ftr a:hover{border-bottom-color:#fff}
 
+/* sizes under a card */
+.cs{display:flex;gap:7px;margin-top:6px}
+.cs i{font-style:normal;font-size:9px;font-weight:700;letter-spacing:.09em;color:#3C464D;border:1px solid #CFD6DC;padding:2px 5px;line-height:1.1}
+.cs i.off{color:#AEB7BE;border-color:#E3E8EC;text-decoration:line-through}
+
 /* shop page */
 .page{max-width:1340px;margin:0 auto;padding:34px 18px 0}
 .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -405,9 +410,9 @@ function salePct(price) {
   return o > 0 && n > 0 && n < o ? Math.round((1 - n / o) * 100) : 0;
 }
 function unitPrice(price) { const { now } = priceParts(price); const n = parseFloat(String(now).replace(/[^\d.]/g, "")); return isNaN(n) ? 0 : n; }
-function priceLine(price, cls) {
+function priceLine(price, cls, noSave) {
   const { was, now } = priceParts(price);
-  const pct = salePct(price);
+  const pct = noSave ? 0 : salePct(price);
   return '<span class="' + (cls || "cp") + '">' + (was ? "<s>" + esc(was) + "</s>" : "") + "<b>" + esc(money(now)) + "</b>" + (pct ? "<em>Save " + pct + "%</em>" : "") + "</span>";
 }
 
@@ -417,9 +422,10 @@ function productCards() {
     const pct = salePct(p.price);
     const media = p.photos.length ? '<img src="' + esc(p.photos[0]) + '" alt="' + esc(p.name) + '" loading="lazy">' : tee(p);
     const chip = allOut ? '<span class="chip out">Sold out</span>' : (pct ? '<span class="chip sale">Sale ' + pct + '%</span>' : '<span class="chip"><i></i>New</span>');
+    const sizeLine = '<span class="cs">' + SIZES.map((s) => '<i' + (p.closed.indexOf(s) >= 0 ? ' class="off"' : '') + '>' + s + '</i>').join("") + '</span>';
     return '<button type="button" class="card" data-act="open" data-id="' + esc(p.id) + '">' +
       '<span class="cm">' + media + chip + '</span>' +
-      '<span class="cn">' + esc(p.name) + '</span>' + priceLine(p.price) + '</button>';
+      '<span class="cn">' + esc(p.name) + '</span>' + priceLine(p.price, "cp", true) + sizeLine + '</button>';
   }).join("");
 }
 
