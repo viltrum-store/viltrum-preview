@@ -335,6 +335,7 @@ function drawTees() {
       '<div class="thumbs" data-k="thumbs">' + t.photos.map((u, k) => '<figure><img src="' + esc(u) + '" alt=""><button type="button" data-k="' + k + '">&times;</button></figure>').join("") + '</div>' +
       '<label style="margin-top:10px">Add photos</label>' +
       '<input type="file" accept="image/*" multiple data-k="photos">' +
+      '<button type="button" data-act="delTee" style="width:100%;margin-top:12px;padding:12px;background:none;border:1px solid #c0392b;color:#ff8a7a;font-weight:700;cursor:pointer">Delete this tee</button>' +
       '</div>';
   }).join("");
 
@@ -360,6 +361,16 @@ function drawTees() {
       t.photos.splice(+b.dataset.k, 1);
       drawTees();
     }));
+    rowEl.querySelector('[data-act="delTee"]').addEventListener("click", async () => {
+      if (!confirm('Delete "' + t.name + '" from the shop? This cannot be undone.')) return;
+      msg($("#teeListMsg"), "Deleting...");
+      try {
+        const gone = await api("/rest/v1/tees?id=eq." + encodeURIComponent(t.id), { method: "DELETE", headers: { Prefer: "return=representation" } });
+        if (!gone || !gone.length) throw new Error("this account is not allowed to delete it");
+        await loadTees();
+        msg($("#teeListMsg"), "Deleted.", "ok");
+      } catch (e) { msg($("#teeListMsg"), "Could not delete: " + e.message, "err"); }
+    });
     rowEl.querySelector('[data-act="saveTee"]').addEventListener("click", async () => {
       const name = rowEl.querySelector('[data-k="name"]').value.trim();
       const base = rowEl.querySelector('[data-k="price"]').value.replace(/[^\d.]/g, "");
