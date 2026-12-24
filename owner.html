@@ -14,12 +14,14 @@ body{margin:0;background:var(--ink);color:#fff;font-family:Inter,system-ui,sans-
 header{border-bottom:1px solid #17191B;padding:16px 18px;display:flex;align-items:center;justify-content:space-between}
 header b{font-family:Archivo,sans-serif;font-weight:900;letter-spacing:.3em;font-size:16px}
 header a{color:var(--mute);font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
-main{max-width:620px;margin:0 auto;padding:26px 18px 70px}
+main{max-width:660px;margin:0 auto;padding:26px 18px 70px}
 h1{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(26px,7vw,36px);text-transform:uppercase;letter-spacing:-.02em;margin:0 0 8px;line-height:1}
 p.lede{color:var(--mute);font-size:13px;line-height:1.6;margin:0 0 22px}
 .card{border:1px solid var(--line);background:var(--coal);padding:16px;margin-bottom:16px}
+h2{font-family:Archivo,sans-serif;font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 10px}
 label{display:block;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:7px}
 input,select{width:100%;height:44px;border:1px solid var(--line);background:#08090B;color:#fff;padding:0 12px;font-size:15px;font-family:inherit}
+input[type=file]{height:auto;padding:10px;font-size:12px}
 button{font-family:inherit;cursor:pointer}
 .btn{height:46px;padding:0 20px;border:1px solid transparent;background:#fff;color:#000;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .btn.ghost{background:none;color:#fff;border-color:#3A4148}
@@ -29,35 +31,43 @@ button{font-family:inherit;cursor:pointer}
 .row .code{text-transform:uppercase;letter-spacing:.08em;font-weight:600}
 .tog{height:44px;border:1px solid var(--line);background:#11161A;color:#8A939B;font-size:10px;font-weight:700;letter-spacing:.1em;width:100%}
 .tog.on{background:#25D366;border-color:#25D366;color:#062A16}
-.del{height:44px;border:1px solid var(--line);background:none;color:#8A939B;font-size:16px;width:100%}
 .msg{font-size:12.5px;line-height:1.5;margin-top:12px}
 .msg.err{color:#FFB4A8}
 .msg.ok{color:#8AE6A6}
 .hint{font-size:11.5px;color:#6B747C;line-height:1.55;margin-top:10px}
 [hidden]{display:none!important}
-.tee{display:grid;grid-template-columns:64px 1fr 78px 64px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #1B2126}
-.tee img{width:64px;height:76px;object-fit:cover;background:#E9ECEE;display:block}
-.tee .nm{display:grid;gap:6px}
-.tee input{height:38px;font-size:14px}
-.tee .sv{height:38px;border:1px solid var(--line);background:none;color:#fff;font-size:10px;font-weight:700;letter-spacing:.1em}
-h2{font-family:Archivo,sans-serif;font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 10px}
-#teePreview{width:100%;max-height:300px;object-fit:cover;background:#E9ECEE;margin-top:12px;display:block}
+.headrow{display:grid;grid-template-columns:1fr 96px 78px 44px;gap:8px;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#6B747C;padding-bottom:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sizes{display:flex;gap:6px;margin-top:2px}
+.sizes button{flex:1;height:42px;border:1px solid var(--line);background:#08090B;color:#8A939B;font-size:11px;font-weight:700;letter-spacing:.08em}
+.sizes button.on{background:#fff;border-color:#fff;color:#000}
+.sizes button.off{text-decoration:line-through;color:#5A636B}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.thumbs figure{position:relative;margin:0;width:64px;height:78px;background:#E9ECEE}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs button{position:absolute;top:0;right:0;width:20px;height:20px;border:0;background:rgba(0,0,0,.72);color:#fff;font-size:12px;line-height:1;display:grid;place-items:center}
+.tee{border-bottom:1px solid #1B2126;padding:14px 0}
+.tee:last-child{border-bottom:0}
+.tee .line1{display:grid;grid-template-columns:1fr 96px 74px;gap:8px;align-items:end}
+.tee .line2{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:10px;flex-wrap:wrap}
+.tee .save{height:38px;padding:0 14px;border:1px solid #3A4148;background:none;color:#fff;font-size:10px;font-weight:700;letter-spacing:.1em}
+.tee .pv{font-size:11px;color:#8A939B;letter-spacing:.04em}
+.tee .pv s{color:#6B747C;margin-right:6px}
+.tee .pv b{color:#fff;font-weight:600}
 @media (max-width:560px){
   .headrow{display:none}
   .row{grid-template-columns:84px 1fr 56px;gap:8px}
   .row .code{grid-column:1/-1}
-  .tee{grid-template-columns:56px 1fr 56px;gap:8px}
-  .tee .hint{display:none}
-  .tee img{width:56px;height:68px}
+  .tee .line1{grid-template-columns:1fr 84px}
+  .tee .line1 .disc{grid-column:1/-1}
 }
-.headrow{display:grid;grid-template-columns:1fr 96px 78px 44px;gap:8px;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#6B747C;padding-bottom:6px}
 </style>
 </head>
 <body>
 <header><b>VILTRUM</b><a href="./index.html">Back to shop</a></header>
 <main>
   <h1>Your shop</h1>
-  <p class="lede">Make a code, choose how much it takes off, and switch it on or off. Shoppers type the code in the order page and the discount shows in their total and in the WhatsApp message.</p>
+  <p class="lede">Everything here is yours: the discount codes, the tees, their prices, their photos and their sizes. Type, pick, press save. The shop uses it straight away.</p>
 
   <section id="signin">
     <div class="card">
@@ -73,6 +83,7 @@ h2{font-family:Archivo,sans-serif;font-weight:800;font-size:16px;text-transform:
 
   <section id="panel" hidden>
     <div class="card">
+      <h2>Discount codes</h2>
       <div class="headrow"><span>Code</span><span>Type</span><span>Value</span><span></span></div>
       <div id="rows"></div>
       <button class="btn ghost" type="button" id="add" style="margin-top:14px">+ Add code</button>
@@ -80,23 +91,37 @@ h2{font-family:Archivo,sans-serif;font-weight:800;font-size:16px;text-transform:
       <p class="msg" id="saveMsg" hidden></p>
       <p class="hint">Percent takes a share off the order. EGP takes a fixed amount off. A code switched off is refused at the order page.</p>
     </div>
+
     <div class="card">
       <h2>Add a tee</h2>
-      <p class="hint" style="margin:0 0 14px">Name it yourself, set the price, pick the photo. It goes on the shop the moment you save.</p>
+      <p class="hint" style="margin:0 0 14px">Name it yourself, set the price, set a discount if you want one, pick the photos and the sizes. It goes on the shop the moment you save.</p>
       <label for="teeName">Tee name</label>
       <input id="teeName" placeholder="For example: Black spider">
-      <label for="teePrice" style="margin-top:14px">Price in EGP</label>
-      <input id="teePrice" inputmode="numeric" placeholder="400">
-      <label for="teePhoto" style="margin-top:14px">Photo</label>
-      <input id="teePhoto" type="file" accept="image/*">
-      <img id="teePreview" alt="" hidden>
+      <div class="two" style="margin-top:14px">
+        <div>
+          <label for="teePrice">Price in EGP</label>
+          <input id="teePrice" inputmode="numeric" placeholder="500">
+        </div>
+        <div>
+          <label for="teeDiscType">Discount</label>
+          <select id="teeDiscType"><option value="percent">Percent %</option><option value="amount">EGP off</option></select>
+        </div>
+      </div>
+      <label for="teeDisc" style="margin-top:14px">Discount value (leave empty for no discount)</label>
+      <input id="teeDisc" inputmode="decimal" placeholder="20">
+      <p class="hint" id="teePreviewPrice">Price on the shop: as you type it.</p>
+      <label style="margin-top:14px">Sizes available</label>
+      <div class="sizes" id="teeSizes"></div>
+      <label for="teePhotos" style="margin-top:14px">Photos (you can pick more than one)</label>
+      <input id="teePhotos" type="file" accept="image/*" multiple>
+      <div class="thumbs" id="teeThumbs"></div>
       <button class="btn wide" type="button" id="addTee">Add to shop</button>
       <p class="msg" id="teeMsg" hidden></p>
     </div>
 
     <div class="card">
       <h2>Your tees</h2>
-      <p class="hint" style="margin:0 0 6px">Change a name or a price and press Save on that row.</p>
+      <p class="hint" style="margin:0 0 6px">Change anything and press Save on that tee. Photos you add show under the tee on its page.</p>
       <div id="teeList"></div>
       <p class="msg" id="teeListMsg" hidden></p>
     </div>
@@ -107,10 +132,12 @@ h2{font-family:Archivo,sans-serif;font-weight:800;font-size:16px;text-transform:
 <script>
 const SUPABASE_URL = "https://tcyrwzhtqyuyipbrfkpt.supabase.co";
 const SUPABASE_KEY = "sb_publishable_B96-S7mKPGXSaciGIyVa8w_BydiA6V8";
+const SIZES = ["S", "M", "L", "XL"];
 const $ = (s) => document.querySelector(s);
-let session = null, codes = [];
+let session = null, codes = [], tees = [];
 
 function msg(el, text, kind) { el.hidden = !text; el.className = "msg" + (kind ? " " + kind : ""); el.textContent = text || ""; }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 
 async function api(path, opts) {
   const headers = Object.assign({ apikey: SUPABASE_KEY, "Content-Type": "application/json" }, (opts && opts.headers) || {});
@@ -123,46 +150,13 @@ async function api(path, opts) {
   return body;
 }
 
-async function signIn() {
-  const email = $("#email").value.trim(), password = $("#pass").value;
-  msg($("#loginMsg"), "");
-  if (!email || !password) { msg($("#loginMsg"), "Enter your email and password.", "err"); return; }
-  try {
-    const r = await fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
-      method: "POST",
-      headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password })
-    });
-    const data = await r.json();
-    if (!r.ok) throw new Error(data.error_description || data.msg || data.error || "Sign in failed");
-    session = data.access_token;
-    $("#pass").value = "";
-    await load();
-  } catch (e) {
-    msg($("#loginMsg"), e.message + ". Use the same login as your shop editor.", "err");
-  }
-}
-
-async function load() {
-  const rows = await api("/rest/v1/settings?select=key,value&key=eq.discounts");
-  codes = [];
-  try {
-    const row = (rows || []).find((x) => x.key === "discounts");
-    const arr = row && row.value ? JSON.parse(row.value) : [];
-    if (Array.isArray(arr)) codes = arr.filter((c) => c && c.code);
-  } catch (e) { codes = []; }
-  $("#signin").hidden = true;
-  $("#panel").hidden = false;
-  draw();
-  await loadTees();
-}
-
+/* ---------- codes ---------- */
 function draw() {
   $("#rows").innerHTML = codes.map((c, i) =>
     '<div class="row">' +
-    '<input class="code" value="' + String(c.code || "").replace(/"/g, "&quot;") + '" data-i="' + i + '" data-k="code">' +
+    '<input class="code" value="' + esc(c.code) + '" data-i="' + i + '" data-k="code">' +
     '<select data-i="' + i + '" data-k="type"><option value="percent"' + (c.type !== "amount" ? " selected" : "") + '>%</option><option value="amount"' + (c.type === "amount" ? " selected" : "") + '>EGP</option></select>' +
-    '<input value="' + String(c.value == null ? "" : c.value).replace(/"/g, "&quot;") + '" inputmode="decimal" data-i="' + i + '" data-k="value">' +
+    '<input value="' + esc(c.value) + '" inputmode="decimal" data-i="' + i + '" data-k="value">' +
     '<button type="button" class="tog' + (c.active === false ? "" : " on") + '" data-i="' + i + '" data-act="toggle">' + (c.active === false ? "OFF" : "ON") + '</button>' +
     '</div>').join("") || '<p class="hint" style="padding:10px 0">No codes yet. Add one below.</p>';
   document.querySelectorAll("#rows input, #rows select").forEach((el) => {
@@ -175,10 +169,9 @@ function draw() {
     b.classList.toggle("on", c.active !== false);
     b.textContent = c.active === false ? "OFF" : "ON";
   }));
-  document.querySelectorAll('#rows [data-act="del"]').forEach((b) => b.addEventListener("click", () => { codes.splice(+b.dataset.i, 1); draw(); }));
 }
 
-async function save() {
+async function saveCodes() {
   const clean = codes.filter((c) => String(c.code || "").trim()).map((c) => ({
     code: String(c.code).trim().toUpperCase(),
     type: c.type === "amount" ? "amount" : "percent",
@@ -194,12 +187,35 @@ async function save() {
     });
     codes = clean; draw();
     msg($("#saveMsg"), "Saved. The shop uses these codes now.", "ok");
-  } catch (e) {
-    msg($("#saveMsg"), "Could not save: " + e.message, "err");
-  }
+  } catch (e) { msg($("#saveMsg"), "Could not save: " + e.message, "err"); }
 }
 
-let tees = [];
+/* ---------- tees ---------- */
+function parseTee(t) {
+  let photos = [], closed = [];
+  const v = String(t.image_url || "").trim();
+  if (v.charAt(0) === "{") { try { const o = JSON.parse(v); if (Array.isArray(o.photos)) photos = o.photos.slice(); if (Array.isArray(o.closed)) closed = o.closed.slice(); } catch (e) {} }
+  else if (v.charAt(0) === "[") { try { const a = JSON.parse(v); if (Array.isArray(a)) photos = a.slice(); } catch (e) {} }
+  else if (v) photos = [v];
+  const p = String(t.price == null ? "" : t.price).split("|");
+  const was = p.length === 2 ? p[0].trim() : "";
+  const now = p.length === 2 ? p[1].trim() : String(t.price == null ? "" : t.price).trim();
+  return { id: t.id, name: t.name || "", photos, closed, was, now };
+}
+function priceString(base, discType, discValue) {
+  const b = parseFloat(String(base).replace(/[^\d.]/g, ""));
+  const d = parseFloat(String(discValue).replace(/[^\d.]/g, ""));
+  if (!b) return String(base || "").trim();
+  if (!d) return String(Math.round(b));
+  const off = discType === "amount" ? d : (b * d) / 100;
+  const now = Math.max(0, Math.round(b - off));
+  return Math.round(b) + "|" + now;
+}
+function mediaString(photos, closed) {
+  if (photos.length === 1 && !closed.length) return photos[0];
+  if (!photos.length && !closed.length) return "";
+  return JSON.stringify({ photos, closed, colors: [] });
+}
 
 async function shrink(file) {
   const img = await new Promise((res, rej) => {
@@ -217,78 +233,61 @@ async function shrink(file) {
   return await new Promise((res) => c.toBlob(res, "image/jpeg", 0.86));
 }
 
-function teeMsg(text, kind) { msg($("#teeMsg"), text, kind); }
-
-async function loadTees() {
-  try {
-    tees = await api("/rest/v1/tees?select=id,name,price,image_url,visible&order=position.asc");
-  } catch (e) { tees = []; }
-  drawTees();
+async function upload(file) {
+  const blob = await shrink(file);
+  if (!blob) throw new Error("Could not read that photo");
+  const path = "tee-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7) + ".jpg";
+  const up = await fetch(SUPABASE_URL + "/storage/v1/object/tee-photos/" + path, {
+    method: "POST",
+    headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + session, "Content-Type": "image/jpeg", "cache-control": "3600", "x-upsert": "true" },
+    body: blob
+  });
+  if (!up.ok) { const t = await up.text(); throw new Error("Photo upload failed: " + (t || up.status)); }
+  return SUPABASE_URL + "/storage/v1/object/public/tee-photos/" + path;
 }
 
-function drawTees() {
-  const box = $("#teeList");
-  if (!tees.length) { box.innerHTML = '<p class="hint" style="padding:8px 0">No tees yet.</p>'; return; }
-  box.innerHTML = tees.map((t, i) =>
-    '<div class="tee">' +
-      '<img src="' + String(t.image_url || "").replace(/"/g, "&quot;") + '" alt="">' +
-      '<div class="nm">' +
-        '<input value="' + String(t.name || "").replace(/"/g, "&quot;") + '" data-i="' + i + '" data-k="name" aria-label="Name">' +
-        '<input value="' + String(t.price == null ? "" : t.price).replace(/"/g, "&quot;") + '" inputmode="numeric" data-i="' + i + '" data-k="price" aria-label="Price in EGP">' +
-      '</div>' +
-      '<span class="hint" style="margin:0">' + (t.visible === false ? "hidden" : "live") + '</span>' +
-      '<button class="sv" type="button" data-i="' + i + '" data-act="saveTee">Save</button>' +
-    '</div>').join("");
-  box.querySelectorAll('input[data-k]').forEach((el) => {
-    el.addEventListener("input", () => { const t = tees[+el.dataset.i]; if (t) t[el.dataset.k] = el.value; });
-  });
-  box.querySelectorAll('[data-act="saveTee"]').forEach((b) => b.addEventListener("click", async () => {
-    const t = tees[+b.dataset.i];
-    if (!t) return;
-    msg($("#teeListMsg"), "Saving...");
-    try {
-      await api("/rest/v1/tees?id=eq." + encodeURIComponent(t.id), {
-        method: "PATCH",
-        headers: { Prefer: "return=minimal" },
-        body: JSON.stringify({ name: String(t.name || "").trim(), price: String(t.price == null ? "" : t.price).replace(/[^\d.]/g, "") })
-      });
-      msg($("#teeListMsg"), "Saved. The shop shows the new name now.", "ok");
-      await loadTees();
-    } catch (e) {
-      msg($("#teeListMsg"), "Could not save: " + e.message, "err");
-    }
+/* add form */
+let newSizes = SIZES.slice(), newPhotos = [], newFiles = [];
+function drawNewSizes() {
+  $("#teeSizes").innerHTML = SIZES.map((s) => '<button type="button" data-s="' + s + '" class="' + (newSizes.indexOf(s) >= 0 ? "on" : "off") + '">' + s + '</button>').join("");
+  $("#teeSizes").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+    const s = b.dataset.s;
+    if (newSizes.indexOf(s) >= 0) newSizes = newSizes.filter((x) => x !== s); else newSizes.push(s);
+    drawNewSizes();
   }));
 }
-
-$("#teePhoto").addEventListener("change", () => {
-  const f = $("#teePhoto").files[0];
-  const img = $("#teePreview");
-  if (!f) { img.hidden = true; img.removeAttribute("src"); return; }
-  img.src = URL.createObjectURL(f);
-  img.hidden = false;
-});
+function drawNewThumbs() {
+  $("#teeThumbs").innerHTML = newPhotos.map((u, i) => '<figure><img src="' + esc(u) + '" alt=""><button type="button" data-i="' + i + '">&times;</button></figure>').join("");
+  $("#teeThumbs").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { newPhotos.splice(+b.dataset.i, 1); newFiles.splice(+b.dataset.i, 1); drawNewThumbs(); }));
+}
+function previewNewPrice() {
+  const base = $("#teePrice").value, type = $("#teeDiscType").value, val = $("#teeDisc").value;
+  const b = parseFloat(String(base).replace(/[^\d.]/g, ""));
+  const d = parseFloat(String(val).replace(/[^\d.]/g, ""));
+  if (!b) { $("#teePreviewPrice").textContent = "Price on the shop: as you type it."; return; }
+  if (!d) { $("#teePreviewPrice").textContent = "Price on the shop: " + Math.round(b) + " EGP."; return; }
+  const off = type === "amount" ? d : (b * d) / 100;
+  const now = Math.max(0, Math.round(b - off));
+  $("#teePreviewPrice").textContent = "On the shop: " + Math.round(b) + " EGP crossed out, " + now + " EGP is the price.";
+}
 
 async function addTee() {
   const name = $("#teeName").value.trim();
-  const price = $("#teePrice").value.replace(/[^\d.]/g, "");
-  const file = $("#teePhoto").files[0];
-  if (!name) { teeMsg("Type the tee name first.", "err"); return; }
-  if (!price) { teeMsg("Type the price in EGP.", "err"); return; }
-  if (!file) { teeMsg("Pick the photo of the tee.", "err"); return; }
+  const base = $("#teePrice").value.replace(/[^\d.]/g, "");
+  const type = $("#teeDiscType").value;
+  const disc = $("#teeDisc").value.replace(/[^\d.]/g, "");
+  const files = newFiles.slice();
+  if (!name) { msg($("#teeMsg"), "Type the tee name first.", "err"); return; }
+  if (!base) { msg($("#teeMsg"), "Type the price in EGP.", "err"); return; }
+  if (!files.length) { msg($("#teeMsg"), "Pick at least one photo of the tee.", "err"); return; }
+  if (!newSizes.length) { msg($("#teeMsg"), "Pick at least one size.", "err"); return; }
   $("#addTee").disabled = true;
   try {
-    teeMsg("Uploading the photo...");
-    const blob = await shrink(file);
-    if (!blob) throw new Error("Could not read that photo");
-    const path = "tee-" + Date.now() + ".jpg";
-    const up = await fetch(SUPABASE_URL + "/storage/v1/object/tee-photos/" + path, {
-      method: "POST",
-      headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + session, "Content-Type": "image/jpeg", "cache-control": "3600", "x-upsert": "true" },
-      body: blob
-    });
-    if (!up.ok) { const t = await up.text(); throw new Error("Photo upload failed: " + (t || up.status)); }
-    const url = SUPABASE_URL + "/storage/v1/object/public/tee-photos/" + path;
-    teeMsg("Adding it to the shop...");
+    msg($("#teeMsg"), "Uploading photos...");
+    const urls = [];
+    for (const f of files) urls.push(await upload(f));
+    msg($("#teeMsg"), "Adding it to the shop...");
+    const closed = SIZES.filter((s) => newSizes.indexOf(s) < 0);
     let pos = 1;
     try {
       const last = await api("/rest/v1/tees?select=position&order=position.desc&limit=1");
@@ -297,26 +296,138 @@ async function addTee() {
     await api("/rest/v1/tees", {
       method: "POST",
       headers: { Prefer: "return=representation" },
-      body: JSON.stringify({ name: name, price: price, image_url: url, fill: "#6B7782", seam: "#4A5560", position: pos, visible: true })
+      body: JSON.stringify({ name, price: priceString(base, type, disc), image_url: mediaString(urls, closed), fill: "#6B7782", seam: "#4A5560", position: pos, visible: true })
     });
-    teeMsg("Added. It is on the shop now.", "ok");
-    $("#teeName").value = ""; $("#teePrice").value = ""; $("#teePhoto").value = "";
-    $("#teePreview").hidden = true; $("#teePreview").removeAttribute("src");
+    msg($("#teeMsg"), "Added. It is on the shop now.", "ok");
+    $("#teeName").value = ""; $("#teePrice").value = ""; $("#teeDisc").value = "";
+    $("#teePhotos").value = ""; newPhotos = []; newFiles = []; newSizes = SIZES.slice();
+    drawNewThumbs(); drawNewSizes(); previewNewPrice();
     await loadTees();
-  } catch (e) {
-    teeMsg(e.message, "err");
-  } finally {
-    $("#addTee").disabled = false;
-  }
+  } catch (e) { msg($("#teeMsg"), e.message, "err"); }
+  finally { $("#addTee").disabled = false; }
 }
 
-$("#addTee").addEventListener("click", addTee);
+/* edit list */
+async function loadTees() {
+  try { tees = (await api("/rest/v1/tees?select=id,name,price,image_url,visible&order=position.asc")).map(parseTee); }
+  catch (e) { tees = []; }
+  drawTees();
+}
+
+function drawTees() {
+  const box = $("#teeList");
+  if (!tees.length) { box.innerHTML = '<p class="hint" style="padding:8px 0">No tees yet.</p>'; return; }
+  box.innerHTML = tees.map((t, i) => {
+    const was = t.was || t.now;
+    const off = parseFloat(String(was).replace(/[^\d.]/g, "")) - parseFloat(String(t.now).replace(/[^\d.]/g, ""));
+    const discVal = off > 0 ? String(Math.round(off)) : "";
+    return '<div class="tee" data-i="' + i + '">' +
+      '<div class="line1">' +
+        '<div><label>Name</label><input data-k="name" value="' + esc(t.name) + '"></div>' +
+        '<div><label>Price EGP</label><input data-k="price" inputmode="numeric" value="' + esc(t.was || t.now) + '"></div>' +
+        '<div class="disc"><label>Discount EGP</label><input data-k="disc" inputmode="decimal" value="' + esc(discVal) + '" placeholder="0"></div>' +
+      '</div>' +
+      '<div class="line2">' +
+        '<span class="pv" data-k="pv"></span>' +
+        '<div class="sizes" data-k="sizes">' + SIZES.map((s) => '<button type="button" data-s="' + s + '" class="' + (t.closed.indexOf(s) < 0 ? "on" : "off") + '">' + s + '</button>').join("") + '</div>' +
+        '<button type="button" class="save" data-act="saveTee">Save</button>' +
+      '</div>' +
+      '<div class="thumbs" data-k="thumbs">' + t.photos.map((u, k) => '<figure><img src="' + esc(u) + '" alt=""><button type="button" data-k="' + k + '">&times;</button></figure>').join("") + '</div>' +
+      '<label style="margin-top:10px">Add photos</label>' +
+      '<input type="file" accept="image/*" multiple data-k="photos">' +
+      '</div>';
+  }).join("");
+
+  box.querySelectorAll('.tee').forEach((rowEl) => {
+    const t = tees[+rowEl.dataset.i];
+    const pv = rowEl.querySelector('[data-k="pv"]');
+    const upd = () => {
+      const base = rowEl.querySelector('[data-k="price"]').value.replace(/[^\d.]/g, "");
+      const disc = rowEl.querySelector('[data-k="disc"]').value.replace(/[^\d.]/g, "");
+      const b = parseFloat(base) || 0, d = parseFloat(disc) || 0;
+      const now = Math.max(0, Math.round(b - d));
+      pv.innerHTML = d && b ? "<s>" + Math.round(b) + " EGP</s><b>" + now + " EGP</b>" : "<b>" + (b ? Math.round(b) + " EGP" : "") + "</b>";
+    };
+    rowEl.querySelectorAll('[data-k="price"],[data-k="disc"]').forEach((el) => el.addEventListener("input", upd));
+    upd();
+    rowEl.querySelectorAll('.sizes button').forEach((b) => b.addEventListener("click", () => {
+      const s = b.dataset.s;
+      if (t.closed.indexOf(s) >= 0) t.closed = t.closed.filter((x) => x !== s); else t.closed.push(s);
+      b.classList.toggle("on", t.closed.indexOf(s) < 0);
+      b.classList.toggle("off", t.closed.indexOf(s) >= 0);
+    }));
+    rowEl.querySelectorAll('.thumbs button').forEach((b) => b.addEventListener("click", () => {
+      t.photos.splice(+b.dataset.k, 1);
+      drawTees();
+    }));
+    rowEl.querySelector('[data-act="saveTee"]').addEventListener("click", async () => {
+      const name = rowEl.querySelector('[data-k="name"]').value.trim();
+      const base = rowEl.querySelector('[data-k="price"]').value.replace(/[^\d.]/g, "");
+      const disc = rowEl.querySelector('[data-k="disc"]').value.replace(/[^\d.]/g, "");
+      const files = Array.from(rowEl.querySelector('[data-k="photos"]').files || []);
+      if (!name || !base) { msg($("#teeListMsg"), "A tee needs a name and a price.", "err"); return; }
+      msg($("#teeListMsg"), "Saving...");
+      try {
+        const photos = t.photos.slice();
+        for (const f of files) photos.push(await upload(f));
+        await api("/rest/v1/tees?id=eq." + encodeURIComponent(t.id), {
+          method: "PATCH",
+          headers: { Prefer: "return=minimal" },
+          body: JSON.stringify({ name, price: priceString(base, "amount", disc), image_url: mediaString(photos, t.closed) })
+        });
+        msg($("#teeListMsg"), "Saved. The shop shows it now.", "ok");
+        await loadTees();
+      } catch (e) { msg($("#teeListMsg"), "Could not save: " + e.message, "err"); }
+    });
+  });
+}
+
+/* ---------- boot ---------- */
+async function signIn() {
+  const email = $("#email").value.trim(), password = $("#pass").value;
+  msg($("#loginMsg"), "");
+  if (!email || !password) { msg($("#loginMsg"), "Enter your email and password.", "err"); return; }
+  try {
+    const r = await fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
+      method: "POST",
+      headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password })
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error_description || data.msg || data.error || "Sign in failed");
+    session = data.access_token;
+    $("#pass").value = "";
+    await load();
+  } catch (e) { msg($("#loginMsg"), e.message + ". Use the same login as your shop editor.", "err"); }
+}
+
+async function load() {
+  const rows = await api("/rest/v1/settings?select=key,value&key=eq.discounts");
+  codes = [];
+  try {
+    const row = (rows || []).find((x) => x.key === "discounts");
+    const arr = row && row.value ? JSON.parse(row.value) : [];
+    if (Array.isArray(arr)) codes = arr.filter((c) => c && c.code);
+  } catch (e) { codes = []; }
+  $("#signin").hidden = true;
+  $("#panel").hidden = false;
+  draw();
+  drawNewSizes(); drawNewThumbs(); previewNewPrice();
+  await loadTees();
+}
 
 $("#login").addEventListener("click", signIn);
 $("#pass").addEventListener("keydown", (e) => { if (e.key === "Enter") signIn(); });
 $("#add").addEventListener("click", () => { codes.push({ code: "", type: "percent", value: "10", active: true }); draw(); });
-$("#save").addEventListener("click", save);
-$("#signout").addEventListener("click", () => { session = null; codes = []; $("#panel").hidden = true; $("#signin").hidden = false; });
+$("#save").addEventListener("click", saveCodes);
+$("#addTee").addEventListener("click", addTee);
+["#teePrice", "#teeDisc", "#teeDiscType"].forEach((s) => { const el = $(s); if (el) el.addEventListener("input", previewNewPrice); if (el) el.addEventListener("change", previewNewPrice); });
+$("#teePhotos").addEventListener("change", () => {
+  newFiles = Array.from($("#teePhotos").files || []);
+  newPhotos = newFiles.map((f) => URL.createObjectURL(f));
+  drawNewThumbs();
+});
+$("#signout").addEventListener("click", () => { session = null; codes = []; tees = []; $("#panel").hidden = true; $("#signin").hidden = false; });
 </script>
 </body>
 </html>
